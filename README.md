@@ -1,20 +1,20 @@
 # SLT_26_284
 
-This repository contains two decoder implementations for text-to-speech experiments. Each implementation has its own model code, experiment configurations, training scripts, and inference scripts.
+This repository contains two implementations each exploiting a separate decoder for single speaker text-to-speech experiments. Each implementation has its own code environment saved as module.yml right under each top level folder. 
+## Three top level folders for two implementations
 
-## Decoder folders
+| [EXPs_Grad_TTS_decoder](EXPs_Grad_TTS_decoder/) | 
+| [EXPs_SGMSEpls_decoder](EXPs_SGMSEpls_decoder/) | 
+| [sgmse](sgmse/) | 
 
-| Folder | Decoder | 
-| --- | --- | --- |
-| [Grad_TTS_decoder](Grad_TTS_decoder/) | 
-| [SGMSEpls_decoder](SGMSEpls_decoder/) | 
-
-Both folders contain the experiment variants `add`, `blur`, `fm`, `levy`, `mask`, `product`, and `score`. All work is isolated inside the selected variant directory.
+EXPs_Grad_TTS_decoder and EXPs_SGMSEpls_decode are two repo each containing an implementaion exploiting a separate decoder for single speaker text-to-speech experiments.  Each implementation has its own code environment saved as module.yml right under each top level folder. sgmse is the modified code of [NCSN_v2](https://github.com/sp-uhh/sgmse/blob/main/sgmse/backbones/ncsnpp_v2.py) 
 
 ```text
-SLT_26/
+SLT_26_284/
 ├── README.md
-├── Grad_TTS_decoder/
+├── sgmse
+├── EXPs_Grad_TTS_decoder/
+│   ├── module.yml
 │   ├── add/
 │   ├── blur/
 │   ├── fm/
@@ -22,7 +22,8 @@ SLT_26/
 │   ├── mask/
 │   ├── product/
 │   └── score/
-└── SGMSEpls_decoder/
+└── EXPs_SGMSEpls_decoder/
+    ├── module.yml
     ├── add/
     ├── blur/
     ├── fm/
@@ -32,50 +33,13 @@ SLT_26/
     └── score/
 ```
 
-## Separate environments
-
-**Use the existing, separate Conda environment for each decoder.** Activate the corresponding environment before training, inference, evaluation, or building native extensions.
-
-| Decoder folder | 
-| --- | --- |
-| `Grad_TTS_decoder` | 
-| `SGMSEpls_decoder` | 
-
-The commands below assume Conda is available and initialized in your shell. These environments are already configured on the original system; creating new environments is not required there.
-
-### Grad-TTS decoder
-
-Install the env specified in Grad_TTS_decoder/module_list.yaml
-
-Then, from the repository root, enter the selected variant, for example:
-
-```bash
-cd Grad_TTS_decoder/add
-```
-
-Use this environment for all variants under `Grad_TTS_decoder`. Ensure the selected launch script activates this environment or uses its Python executable.
-
-### SGMSE-based decoder
-
-Install a separate env from Grad-TTS decoder specified in Grad_TTS_decoder/module_list.yaml
-Then in SLT_26_284 repo, run pip install -e ./sgmse
-Then, from the repository root, enter the selected variant, for example:
-
-```bash
-cd SGMSEpls_decoder/add
-```
-
-Use this environment for all variants under `SGMSEpls_decoder`. Ensure the selected launch script activates this environment or uses its Python executable. This decoder uses the bundled SGMSE implementation, including the custom `sgmse.backbones.ncsnpp_v2_wote` backbone.
-
 
 ## Running experiments
 
-1. Activate the environment for the chosen decoder.
-2. Enter its experiment variant directory, such as `Grad_TTS_decoder/add/` or `SGMSEpls_decoder/add/`.
+1. Create the environment for the chosen decoder. When create env for EXPs_SGMSEpls_decoder, replace CUDA124_sgmsetts/lib/python3.11/site-packages/sgmse with the sgmse folder right under SLT_26_284 folder to use a smaller version of the NCSNpp_v2.
+2. Enter its experiment variant directory, such as `EXPs_Grad_TTS_decoder/add/` or `EXPs_SGMSEpls_decoder/add/`.
 3. Configure dataset paths, checkpoint paths, and output locations in the variant's configuration files and scripts.
-4. Review `run.sh`, `inference.sh`, and the available metric scripts before launching the experiment. Adapt cluster-specific modules, Slurm settings, and absolute paths to your system.
-
-Training and inference entry points are provided as `train.py` and `inference.py` within the variants. Their launch scripts provide the intended Hydra configuration arguments.
+4. Review `run.sh`, `inference.sh`, and the available metric scripts for the experiment. Adapt cluster-specific modules, Slurm settings, and absolute paths to your system.
 
 ## Data and checkpoints
 
