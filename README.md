@@ -36,12 +36,12 @@ SLT_26_284/
 
 ## Running experiments
 
-1. Create the environment for one of the implementations using module.yaml. When create environment for EXPs_SGMSEpls_decoder, replace CUDA124_sgmsetts/lib/python3.11/site-packages/sgmse with SLT_26_284/sgmse/sgmse folder to use a smaller version of the NCSNpp_v2.
+1. Create the environment for one of the implementations using module.yaml. When create environment for EXPs_SGMSEpls_decoder, replace CUDA124_sgmsetts/lib/python3.11/site-packages/sgmse with SLT_26_284/sgmse folder to use a smaller version of the NCSNpp_v2.
 2. Enter its experiment variant directory, such as `EXPs_Grad_TTS_decoder/add/` or `EXPs_SGMSEpls_decoder/add/`.
 3. Configure dataset paths, checkpoint paths, and output locations in the variant's configuration files and scripts.
 4. execute `run.sh`, `inference.sh`, after adapting cluster-specific modules, Slurm settings, and absolute paths to your system.
 
-## Data and checkpoints
+## Pretrained checkpoints
 
 [Download model checkpoints from Google Drive](https://drive.google.com/drive/folders/1wwiHbAnYU7OO7Wj7gasy_ZGncf8rfpF3?usp=sharing).
 
